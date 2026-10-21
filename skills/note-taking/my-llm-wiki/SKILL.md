@@ -47,7 +47,7 @@ rules:
 
 | Operation | Command |
 |:----------|:--------|
-| Read page / SCHEMA / index / log | `read path=...` |
+| Read page / index / log | `read path=...` |
 | Create a page | `create path=... content=... silent` |
 | Body edit (whole-file rewrite) | `read` → transform → `create ... overwrite silent` |
 | Frontmatter fields | `property:set` / `property:read` / `property:remove` |
@@ -102,8 +102,8 @@ The CLI has no surgical mid-file edit — body changes are always
     ├── entity/           # Specific instances: person, book, project...
     ├── concept/          # Abstract ideas: idea, phenomenon, framework
     ├── synthesis/        # Comparative analyses of ≥2 entities
-    ├── SCHEMA.md         # Conventions, structure rules, tag taxonomy
     ├── index.md          # Sectioned content catalog
+    ├── tags.md           # The tag vocabulary file
     ├── log.md            # ACTIVE log for the current quarter (newest-first)
     └── logs/             # Archived quarterly logs (log-YYYY-qN.md)
 ```
@@ -116,42 +116,19 @@ Always orient yourself before any operation:
    current directory. If it's unsatisfieid, ask the user for 
    the path before anything else — never guess or operate on 
    an empty directory.
-1. **Read `./wiki/SCHEMA.md`** — domain, conventions, tag
-   taxonomy. If absent: note it and infer conventions from
-   existing pages' frontmatter and tag patterns. Never block on a
-   missing schema.
-2. **Read `./wiki/index.md`** — what pages exist and their
+1. **Read `SCHEMA.md`** (this skill's root, not the vault) — the page
+   format contract: frontmatter, tags, aliases, coverage, structure.
+   It is always present; do not infer conventions when it answers 
+   the question.
+2. **Read `./wiki/tag.md`** - know the tags taxonomy.
+3. **Read `./wiki/index.md`** — what pages exist and their
    summaries.
-3. **Scan recent `./wiki/log.md`** — last 20–30 entries for
+4. **Scan recent `./wiki/log.md`** — last 20–30 entries for
    recent activity. (Historical quarters: `./wiki/logs/`.)
 
 Only after orientation should you ingest, query, or lint. This
 prevents duplicate pages, missing cross-references, schema
 contradictions, and repeated work.
-
-## The Two-Tag Rule
-
-Every page carries **exactly 2 tags**, no more:
-
-1. **Base-filter tag** — powers Obsidian `.base` file
-   `file.hasTag()` filters. Examples: `rust-crate`, `rust-trait`,
-   `书籍`, `python-feature`, `container-runtime`.
-   **It is a page-TYPE tag**: only pages of that type may carry it
-   (e.g. `Python软件包` belongs ONLY on entity pages of Python
-   packages — concept pages about a library's internals (channels,
-   encodings, grammars) must NOT take it, or the `.base` board
-   wrongly collects them).
-2. **Functional category tag** — nested `domain/subcategory`
-   format. Examples: `软件包/日志`, `语言特性/并发`,
-   `容器技术/运行时`, `深度学习/内存优化`.
-
-**Forbidden**: broad standalone tags like `rust`, `python`,
-`logging`, `security` — too wide, create noise; 3+ tags on any
-page — that's taxonomy, not filtering.
-
-New tags are added to SCHEMA.md's taxonomy table first; see
-`references/page-patterns.md` for taxonomy extensions and tag
-promotion.
 
 ## Workflow Router — Load What You Need
 
@@ -161,6 +138,7 @@ need 1–2 references, not the whole skill.
 
 | Task | Load |
 |:-----|:-----|
+| Page format contract: frontmatter / tags / aliases / coverage / structure / typography | `SCHEMA.md` |
 | Ingest a source / re-digest / query / paper notes | `references/operations.md` |
 | 开始 digest 一本书 (book clippings) | `references/book-digest.md` |
 | Health check after any write | `references/health-check.md` |
@@ -186,20 +164,9 @@ failures on first pass; fix → re-check until all pages pass.
   source(s), page names; never expand page contents (see
   `references/operations.md` log.md conventions). New index
   entries are inserted at the end of their section.
-- No space in the tag
-- **代表工作 lists are wiki-only** — on research pages,
-  「代表工作 / SOTA 工作」lists may only contain works that have
-  their own page in this wiki (wikilink-able). Works without a
-  wiki page stay out of the list — cite them in prose with a
-  footnote or describe them at category level.
-- **Footnotes: inline `[^N]` + page-bottom definitions** — see
-  `references/health-check.md` for the full rules.
-- **Keep pages scannable** — readable in 30 seconds; split pages
-  over ~200 lines (`references/splitting-pages.md`).
-- **Summary ≤ 20 chars; INDEX lines ≤ 50 chars** — frontmatter
-  `summary` stays within ~20 characters (spaces excluded); each
-  `index.md` entry line stays within 50 characters (whole line,
-  wikilink and prefix included).
+- **Every page satisfies `SCHEMA.md`** — frontmatter fields, exactly 2
+  tags, self-identifying aliases, coverage indicators, inline footnotes,
+  no footer sections. `audit.py` enforces the citation half.
 - **Outline approval before any page write** — creating a new
   page or rewriting/restructuring an existing one requires
   presenting the page outline first (frontmatter fields; complete
@@ -219,12 +186,13 @@ Supporting files, loaded on demand:
 
 | File | Purpose |
 |:-----|:--------|
+| `SCHEMA.md` | **Format contract** — frontmatter, aliases, tags + vocabulary, coverage/citation semantics, structure invariants, typography, table conventions |
 | `operations.md` | Ingest / re-digest / query / paper notes + log.md conventions |
 | `book-digest.md` | Full book-digest workflow (plan-first, naming, hierarchy, douban, vendor-viewpoint) |
-| `health-check.md` | Coverage/source_cnt/footnote rules, script usage, false positives |
-| `page-patterns.md` | Page anatomy per type + tag taxonomy extensions + page-level rules |
+| `health-check.md` | Audit script usage, CLI link-graph checks, false positives, coverage recompute |
+| `page-patterns.md` | Page anatomy per type + outline gate |
 | `splitting-pages.md` | Hub + sub-page split workflow |
-| `writing-style.md` | Synthesize-don't-translate, translation-ese, annotation, typography |
+| `writing-style.md` | Synthesize-don't-translate, translation-ese, annotation, examples |
 | `pitfalls.md` | Canonical tooling/discipline checklist |
 | `book-entity-template.md` | Book entity page template |
 | `research-page-template.md` | Research synthesis page anatomy |

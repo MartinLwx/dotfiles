@@ -10,8 +10,8 @@ style → `writing-style.md`; page splitting → `splitting-pages.md`.
 
 - **Never modify files in `sources/`** — sources are immutable.
   Corrections go in wiki pages.
-- **Always orient first** — read SCHEMA + index + recent log
-  before any operation (see SKILL.md Orientation).
+- **Always orient first** — read `SCHEMA.md` (skill root) + index + recent
+  log before any operation (see SKILL.md Orientation).
 - **Always update index.md and log.md** — these are the
   navigational backbone. Index descriptions are authored
   independently of page `summary` fields.

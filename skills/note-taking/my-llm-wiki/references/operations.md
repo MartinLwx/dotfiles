@@ -58,12 +58,7 @@ When the user provides a source (URL, file, paste):
   format `- YYYY-MM-DD | 基于 [[source]] 创建 [[a]]、[[b]]`. Record
   ONLY the date, the source(s), and the page names created or
   updated (as wikilinks; multiple sources/pages stay on the same
-  line, separated by 、). NEVER expand what each page contains —
-  no section inventories, no source_cnt/coverage deltas, no
-  rationale or user-feedback narration. Non-page activities
-  (SCHEMA taxonomy, .base boards, skill rule updates, audits,
-  refactors) get one short clause; routine `更新 index.md`
-  follow-ups are implied and NOT logged.
+  line, separated by 、). NEVER expand what each page contains
 - index.md entries are inserted at the end of their section
 - Rotate the log **by quarter**: `./wiki/log.md` is the ACTIVE log
   for the current quarter; archived quarters live in
@@ -157,9 +152,10 @@ Use coverage indicators effectively:
 - **CLI content escaping** — single-quote `content` values; `\n`
   for newlines, `'\''` for embedded quotes. Full rules in
   SKILL.md body-edit discipline.
-- **SCHEMA.md and audit.py are optional** — infer conventions
-  from existing pages when absent. Never block on a missing
-  schema.
+- **The contract ships with the skill; `audit.py` is optional** —
+  `SCHEMA.md` is always present, so never infer conventions from
+  existing pages. If the script is missing, do the checks by hand
+  (`health-check.md`).
 - **Unicode smart quotes in source filenames** — macOS/Obsidian
   often produce smart quotes (`'` U+2019). Use shell globbing via
   terminal to handle them.
