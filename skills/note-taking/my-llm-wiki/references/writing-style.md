@@ -1,25 +1,28 @@
-# Writing Style
-
-## Synthesize, Don't Translate
+## RULE 001. Synthesize, Don't Translate
 
 Do NOT 1:1 translate the source into wiki pages. The source is
-raw material — the wiki page is a curated synthesis:
+raw material — the wiki page is a curated synthesis. Try to gather 
+critical information from source and rewrite wiki page from scratch.
 
-- **Rewrite from scratch**, Do not preserve the source's
-  - sentence structure or wording
-  - section order
-  - unnecessary explanations or repetition
-  - examples merely because they appear in the source
-- **technical writing**, explain the core idea in 2–3 sentences first. 
-  State what it does, why it exists, and the key constraint or trade-off.
-  Avoid metaphors, analogies, storytelling, and marketing language
-  unless they are genuinely necessary to explain the concept.
-- **callouts for gotchas**, put important caveats following the section title
-  , preferably in a short callout rather than interrupting the main explanation.
+- ❌️ Copy the code example directly -> always try to create a simpler 
+  example demonstrate the same idea.
+- ❌️ Translate into user's main language -> There is no value if you're 
+  just do translating.
 
-The final page should be understandable even if the reader never sees the original source.
+## RULE 002. Be Concise and Informative
 
-## Natural Wikilink Placement
+Explain the core idea in 2–3 sentences first. State what it does, why 
+it exists , and the key constraint or trade-off.
+
+- ✅️ Use callout for gotchas: put caveats/tldr following the section title 
+  (before the main body).
+- ✅️ Short sentences with simple example: example explains ideas more than 
+  lengthy words.
+- ❌️ Use metaphors -> Many things can be explained in plain language. Metaphors 
+  just make more troubles.
+- ✅️ Keep pages scannable — readable in 30 seconds. Split pages over ~200 lines
+
+## RULE 003. Natural Wikilink Placement
 
 Wikilinks should be integrated naturally into the prose when 
 the linked concepts are relevant. Do not add standalone sentences
@@ -31,7 +34,7 @@ or parenthetical notes solely to introduce Wikilinks.
   Multi-Head Attention (see [[multi-head-attention]]) to capture 
   relationships between tokens.
 
-## Code Annotation for Cross-Framework Tutorials
+## RULE 004. Code Example Guide
 
 Annotate code with emoji markers:
 
@@ -41,54 +44,36 @@ Annotate code with emoji markers:
 | ⚠️ | Pitfall / gotcha | Easy mistakes: numerical instability, silent failures, non-intuitive behavior |
 | 💡 | Principle / technique | Underlying mechanism or useful trick worth understanding |
 
-**Code block rules**:
+**Rules**:
 
 1. 1–2 sentence lead-in before each code block explaining what
    it does and what to focus on.
-2. Prefer code comments in separate lines with `# 🔑` / `# ⚠️` / `# 💡`.
-   The user may see the wiki page in mobile.
-3. Comments must explain **why this line matters**
-4. Explain key API parameters — don't assume framework
-   familiarity.
+2. The code example should be simple enough that it just demonstrates the idea
+   and nothing more based on the section it lives.
+3. Prefer putting code comments in *separate* lines than inlining them
+4. Don't assume framework familiarity. Explain the key API involved.
+5. Sort the code examples from easy to hard.
 
-## Code Example Organization
+## RULE 005. Language Policy
 
-Code examples must be organized by logic — never laid out flat as 
-a series of sibling examples (`##` section).
+- Always respond to the user and write wiki page content in the
+  user's language.
+- Bold only, no italics — Chinese typography does not use italics 
+  for emphasis; italics read as foreign/translation-ese. Use `**加粗**`
+  for emphasis; never `*斜体*` / `_斜体_` for labels, emphasis
+  , or terminology.
+- Technical terms should be kept in their original form (English or
+  otherwise).
+- Wiki page content (body text, headings, callouts) should be in
+  the user's language. **Filenames and frontmatter keys are in
+  English (kebab-case)** — the single authoritative rule. The ONLY
+  exception: book entity pages use the Chinese book title as
+  filename.
 
-Group code examples under one `##` section if they are related.
-Be specific in the title s.t. the user can know what the code
-does at a glance.
+## RULE 006. Markdown Rules
 
-Sort the code examples from easy to hard.
-
-## Language Policy
-
-Always respond to the user and write wiki page content in the
-user's language.
-
-Technical terms should be kept in their original form (English or
-otherwise).
-
-Wiki page content (body text, headings, callouts) should be in
-the user's language. **Filenames and frontmatter keys are in
-English (kebab-case)** — the single authoritative rule. The ONLY
-exception: book entity pages use the Chinese book title as
-filename (`references/book-digest.md`).
-
-## Chinese Writing Conventions
-
-- **Bold only, no italics** — Chinese typography does not use
-  italics for emphasis; italics read as foreign/translation-ese.
-  Use `**加粗**` for emphasis; never `*斜体*` / `_斜体_` for
-  labels, emphasis, or terminology.
-
-## Markdown Detail Rules
-
-- **Math formulas in `$...$`** — `$O(\log n)$`, not
-  `` `O(log n)` ``. Code identifiers use backticks.
-- **Nested list indentation is 4 spaces** — for both ordered and
-  unordered lists.
+- **Math formulas in `$...$`** — `$O(\log n)$`, not `` `O(log n)` ``.
+  Code identifiers use backticks.
 - **Scannable distributions: bullets, not prose** — enumerable
   data (percentage distributions, rankings, granularity/usage
   breakdowns) must be bullet lists or tables.

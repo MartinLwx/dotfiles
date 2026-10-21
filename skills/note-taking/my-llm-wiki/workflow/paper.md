@@ -1,16 +1,50 @@
-# Research-* Synthesis Page Template
+## Paper Digest workflow
 
-Research pages live in `synthesis/` and are named
-`research-<topic>.md`. They survey a research area by
-categorizing approaches into distinct lines (路线/范式)
-and comparing them.
+Each digested paper will has a wiki page in `./wiki/entity/<title-or-alias>.md`. 
+This wiki page explains what the paper does and why it matters.
 
-## Page Structure
+Usually, the digested paper will have a corresponding synthesis page in `synthesis/`
+are named `research-<topic>.md`. They survey a research area by categorizing 
+approaches into distinct lines and comparing them. A researcher will have a good 
+understanding of the `<topic>` after reading such an page.
+
+## Templates (For single page)
+
+The frontmatter should respect to the rules of `SCHEMA.md`.
+
+Here we only list the recommended sections
+
+```
+## 五问分析 [coverage: ... -- N sources]
+### 1. 试图解决什么问题？ [coverage: ... -- N sources]
+One-paragraph summary in your own words, not copied from the abstract.
+### 2. 为什么这是一个重要而且困难的问题？ [coverage: ... -- N sources]
+Context and challenges that make the problem non-trivial.
+### 3. 为什么之前的工作解决不了？ [coverage: ... -- N sources]
+Limitations of existing approaches and core assumptions they rely on.
+### 4. 这篇论文的新颖之处是什么？ [coverage: ... -- N sources]
+The one-sentence contribution: new architecture, loss, training paradigm, or key engineering insight.
+### 5. 实验效果好吗？ [coverage: ... -- N sources]
+Critical assessment: are the experiments convincing? Any missing baselines? Could confounding factors explain the improvement?
+## 数据集构造 [coverage: ... -- N sources]
+How does the dataset are collected
+## 方法 [coverage: ... -- N sources]
+What's the methodology proposed in this paper? What's the trade-off?
+## 实验结论 [coverage: ... -- N sources]
+What's the main result of experiments?
+## 论文关联 [coverage: ... -- N sources]
+How does it compares to prior works? Cite prior works in [[wikilink]] and describe improvements concisely.
+
+Note that the prior works must have been digested before.
+```
+You're free to create other sections if helps. Ask the user anyway.
+
+## Template (For `research-<topic>` synthesis)
 
 ```
 ---
 title: <Topic> 研究路线综述
-tags: [<domain-tag>]
+tags: ...
 aliases:
   - <English alias>
   - <Chinese alias>
@@ -21,33 +55,23 @@ modified_at: YYYY-MM-DD
 ---
 
 ## 总结 [coverage: ... -- N sources]
+Describe what the topic is about, the problem it want to solve, how it can be solved.
 
-One paragraph per research line, stating core idea + SOTA representative.
-End with a **核心结论** paragraph: how the lines relate
-(complementary vs competing), what the current SOTA is.
-
+One separate paragraph for the SOTA work s.t. the reader knows current progress in this domain.
 ## 研究背景 [coverage: ... -- N sources]
-
 ### 为什么需要<这个领域> [coverage: ... -- N sources]
 Motivation — why this research area matters. Concrete numbers/examples preferred.
-
 ### 关键概念区分 [coverage: ... -- N sources] (optional)
-If the field has commonly confused terms (e.g., TDA vs RAG vs Search), a comparison table here helps.
-
+If the field has commonly confused terms, a comparison table here helps.
 ## 核心技术挑战 [coverage: ... -- N sources]
-
 One `###` subsection per challenge. Each challenge section:
 - States the challenge
 - Optionally notes how different research lines address it differently
 
 Common challenge categories: scale, granularity, latency, determinism, evaluation.
-
 ## 研究路线 / 研究范式
-
 One `###` subsection per research line. Each follows this shape:
-
 ### 路线N：<路线名称> [coverage: ... -- N sources]
-
 **核心思想**：<One sentence>
 
 **优势**：
@@ -58,7 +82,6 @@ One `###` subsection per research line. Each follows this shape:
 
 **SOTA 工作** / **代表工作** (only include related works that exist in the wiki)
 - [[work-page]] (Authors, Year): one-line description
-
 ## 路线对比 / 范式对比
 
 Comparison table with emoji annotations per SCHEMA.md conventions:

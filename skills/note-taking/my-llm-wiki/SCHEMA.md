@@ -1,15 +1,4 @@
-# SCHEMA — Page Format Contract
-
-This file is the **single format contract** for wiki pages: frontmatter
-fields, tag rules, coverage and citation semantics, page structure
-invariants, and typography. Page anatomy and writing guidance live in
-`references/`; this file only defines what a *valid* page looks like, not
-how to write a good one.
-
-`references/audit.py` is the executable form of this contract: a rule change
-here requires a matching script change.
-
-## INDEX.md template
+# INDEX.md template
 
 Place each wiki page in its corresponding section using the following format:
 
@@ -20,6 +9,22 @@ Place each wiki page in its corresponding section using the following format:
 Each entry is one line, ≤ 50 characters total (including the
 `- [[page]] - ` prefix).
 
+# Log.md template
+
+**One line per entry**: format `- YYYY-MM-DD | 基于 [[source]] 创建 [[a]]、[[b]]`.
+Record ONLY the date, the source(s), and the page names created or updated 
+(as wikilinks; multiple sources/pages stay on the same line, separated by 、).
+NEVER expand what each page contains
+
+Rotate the log **by quarter**: `./wiki/log.md` is the ACTIVE log for the current 
+quarter; archived quarters live in `./wiki/logs/log-YYYY-qN.md` (e.g., `log-2026-q2.md`).
+
+**Trigger (calendar)**: when writing the FIRST entry dated in a new quarter, archive 
+first — move the current `log.md` body into `wiki/logs/log-YYYY-qN.md` (frontmatter: 
+`title: LOG YYYY QN`, `created_at` = that quarter's first entry date, `modified_at` =
+archive day), reset `log.md` to frontmatter + nav line, then write the new entry.
+
+# SCHEMA — Page Format Contract
 ## YAML Frontmatter
 
 Every page MUST carry frontmatter with at least the following fields:
@@ -39,7 +44,7 @@ modified_at: YYYY-MM-DD
 | Field | Type | Constraint |
 |:--|:--|:--|
 | `title` | string | Human-readable; the user's language is fine |
-| `tags` | list | Exactly 2, see `Tag Taxonomy`; no spaces inside a tag |
+| `tags` | list | See `Tag Taxonomy`; no spaces inside a tag |
 | `aliases` | list | See `Aliases`; `[]` when empty |
 | `source_cnt` | int | **= count of unique sources across the page-bottom `[^N]: [[Source]]` definitions**, not the number of references |
 | `summary` | string | ≤ 20 characters (spaces excluded); details belong in the body |
@@ -170,7 +175,6 @@ Content with inline citations (multiple sources).[^2][^3]
 - Footnotes MUST NOT be omitted.
 - Coverage N MUST equal the number of *unique source documents referenced in
   this section*.
-- A non-leaf section may omit the coverage indicator.
 - **Standalone `[^N]` lines are FORBIDDEN** — footnotes go at the end of a
   sentence or paragraph, never floating alone between elements.
 - **`[^N]` on heading lines is FORBIDDEN** — the coverage indicator belongs
@@ -180,6 +184,8 @@ Content with inline citations (multiple sources).[^2][^3]
   first list item.
 - **Every inline `[^N]` needs a definition; every definition must be cited
   inline** — check both directions independently.
+- Parent sections must also carry a coverage indicator, whose N is the 
+  union of unique sources across the entire subtree.
 
 ### Generation Order Constraint (MANDATORY)
 
@@ -242,7 +248,17 @@ between the compared items:
   background knowledge stays uncited
 - Prefer a single shared footnote when all facts come from one source
 
-## Conventions
+# Page Structure
+
+- **Sibling content groups under a parent section**: when ≥3
+  sibling `##` sections exist and they have something in common
+  , layer them as one `##` parent + `###` children. Child headings 
+  use colon + subtitle — they highlight the point better than 
+  a bare strategy name
+- **Logic chain over source order**: organize by progression
+  (e.g., 现象→手段→后果→误区→根源)
+
+# Conventions
 
 - **filename**: kebab-case. Body text, headings, and callouts are written in
   the user's language; filenames and frontmatter keys stay English.

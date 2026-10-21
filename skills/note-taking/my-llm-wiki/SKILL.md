@@ -1,6 +1,6 @@
 ---
 name: my-llm-wiki
-description: "Provides access to the user's personal wiki, including notes, research, project documentation, decisions, and archived knowledge. Use this skill whenever the user wants to: ingest a new source into the wiki, find answers from the existing wiki, perform a health check of the wiki, or apply recurring workflow patterns (book digest planning, base file population, re-digest, taxonomy promotion, survey digests)."
+description: "Provides access to the user's personal wiki, including notes, research, project documentation, decisions, and archived knowledge. Use this skill whenever the user wants to: ingest a new source into the wiki, find answers from the existing wiki, perform a health check of the wiki"
 metadata:
   requires_tools: [read, bash, edit, write]
 compatibility: |
@@ -120,34 +120,36 @@ Always orient yourself before any operation:
    format contract: frontmatter, tags, aliases, coverage, structure.
    It is always present; do not infer conventions when it answers 
    the question.
-2. **Read `./wiki/tag.md`** - know the tags taxonomy.
-3. **Read `./wiki/index.md`** — what pages exist and their
+2. **Read `references/writing-style.md`** (this skill's root, not the vault)
+   — general guide for writing high quality wiki pages.
+3. **Read `./wiki/tag.md`** - know the tags taxonomy.
+4. **Read `./wiki/index.md`** — what pages exist and their
    summaries.
-4. **Scan recent `./wiki/log.md`** — last 20–30 entries for
+5. **Scan recent `./wiki/log.md`** — last 20–30 entries for
    recent activity. (Historical quarters: `./wiki/logs/`.)
+   Insert a new record at the TOP of the body, immediately after 
+   the frontmatter closing `---`, adjacent to other same-day 
+   entries — never append at the file end. Read the existing entry 
+   order before picking the insertion point.
 
 Only after orientation should you ingest, query, or lint. This
 prevents duplicate pages, missing cross-references, schema
 contradictions, and repeated work.
 
+Before creating a new page or rewriting/restructuring an existing
+one, present the page outline and **wait for the user's explicit
+approval** before writing any content
+
 ## Workflow Router — Load What You Need
 
 This skill is split for progressive disclosure. SKILL.md is the
-router; load the matching reference for your task. Most sessions
-need 1–2 references, not the whole skill.
+router; load the matching reference for your task.
 
 | Task | Load |
 |:-----|:-----|
-| Page format contract: frontmatter / tags / aliases / coverage / structure / typography | `SCHEMA.md` |
-| Ingest a source / re-digest / query / paper notes | `references/operations.md` |
-| 开始 digest 一本书 (book clippings) | `references/book-digest.md` |
-| Health check after any write | `references/health-check.md` |
-| Plan page structure / page anatomy | `references/page-patterns.md` |
-| Split a page over ~200 lines | `references/splitting-pages.md` |
-| Write body text / Chinese style | `references/writing-style.md` |
-| Debug a patch or tooling failure | `references/pitfalls.md` |
-| Create / edit an Obsidian `.base` file | `obsidian-bases` skill (external) |
-| Obsidian CLI command syntax / flags | `obsidian-cli` skill (external) |
+| Digest a paper | `workflow/paper.md` |
+| Digest a book | `workflow/book.md` |
+| Ingest / Query | `references/operations.md` |
 
 **After any page write: run the health check** (load
 `references/health-check.md`) — don't wait to be asked. Expect
@@ -159,40 +161,46 @@ failures on first pass; fix → re-check until all pages pass.
   corrections go in wiki pages.
 - **Always update index.md and log.md** — the navigational
   backbone. Log entries are newest-first (top of body, after
-  frontmatter) and strictly ONE line each:
-  `- YYYY-MM-DD | 基于 [[source]] 创建 [[page]]、[[page]]` — date,
-  source(s), page names; never expand page contents (see
-  `references/operations.md` log.md conventions). New index
-  entries are inserted at the end of their section.
-- **Every page satisfies `SCHEMA.md`** — frontmatter fields, exactly 2
-  tags, self-identifying aliases, coverage indicators, inline footnotes,
+  frontmatter)
+- **Every page satisfies `SCHEMA.md`** — frontmatter fields, 
+  self-identifying aliases, coverage indicators, inline footnotes,
   no footer sections. `audit.py` enforces the citation half.
-- **Outline approval before any page write** — creating a new
-  page or rewriting/restructuring an existing one requires
-  presenting the page outline first (frontmatter fields; complete
-  section skeleton with planned coverage tags and the
-  source→footnote mapping; planned cross-links) and **waiting for
-  explicit user approval**. No write until approved. Small
-  additive edits still need a one-line plan before writing —
-  never write unannounced.
-- **Ask before mass-updating** — confirm scope if an ingest would
-  touch 10+ existing pages.
 - Spot any violations when touching exist wiki pages. Suggest improvements
   with rationale.
 
-## References
-
-Supporting files, loaded on demand:
-
-| File | Purpose |
-|:-----|:--------|
-| `SCHEMA.md` | **Format contract** — frontmatter, aliases, tags + vocabulary, coverage/citation semantics, structure invariants, typography, table conventions |
-| `operations.md` | Ingest / re-digest / query / paper notes + log.md conventions |
-| `book-digest.md` | Full book-digest workflow (plan-first, naming, hierarchy, douban, vendor-viewpoint) |
-| `health-check.md` | Audit script usage, CLI link-graph checks, false positives, coverage recompute |
-| `page-patterns.md` | Page anatomy per type + outline gate |
-| `splitting-pages.md` | Hub + sub-page split workflow |
-| `writing-style.md` | Synthesize-don't-translate, translation-ese, annotation, examples |
-| `pitfalls.md` | Canonical tooling/discipline checklist |
-| `book-entity-template.md` | Book entity page template |
-| `research-page-template.md` | Research synthesis page anatomy |
+## Pitfalls
+- **`create overwrite` is destructive and whole-file** — always
+  `read` immediately before (keep the pre-image in context) and
+  re-read after. `obsidian history` / `history:restore` is the
+  backup of last resort.
+- **Single-quote `content` values** — double quotes expose `$`,
+  backticks, and history expansion; newlines go in as literal
+  `\n` (CLI-interpreted), embedded `'` as `'\''`.
+- **CLI `content=` interprets `\t`/`\n` escape sequences — LaTeX
+  gets corrupted** — verified 2026-09-19: `r_{\text{KL}}` landed
+  as `r_{<TAB>ext{KL}}` (`\t` → TAB); `\theta` → `<TAB>heta`.
+  Only `\n` and `\t` are interpreted (table pipe `\|` survives
+  literally), but any content containing backslash sequences —
+  LaTeX like `\text`, `\theta`, `\nabla`, `\neq` — is unsafe.
+  Use the file-tool fallback (`write` for new pages, `edit` for
+  surgical changes) whenever body content contains backslashes;
+  reserve CLI `content=` for frontmatter-only or backslash-free
+  text (log.md one-liners).
+- **Prefer `path=` over `file=`** — `file=` resolves like a
+  wikilink and is ambiguous with duplicate basenames; `path=` is
+  exact, vault-root-relative (prepend the session REL prefix from
+  SKILL.md vault resolution).
+- **`property:set` appends NEW keys at the end of frontmatter**
+  (existing keys update in place) — order-sensitive fields
+  (`tags`, `aliases`, book-template ordering) must be written in
+  the `create` content, not patched in afterwards. Lists come out
+  as block YAML, numbers stay scalars.
+- **`prepend` lands directly after the frontmatter closing `---`**
+  — verified; in log.md this is ABOVE the `> 历史日志` nav line
+  (accepted)
+- **CLI needs Obsidian running** — probe `obsidian vault` at
+  session start; on failure switch to file tools for the whole
+  session (no per-command retrying).
+- **Pass `vault="<name>"` explicitly on every command** — the
+  default "most recently focused vault" changes under you; pin
+  the wiki vault resolved at session start.
