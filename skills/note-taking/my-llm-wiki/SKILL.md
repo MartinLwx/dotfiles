@@ -121,7 +121,8 @@ Always orient yourself before any operation:
    It is always present; do not infer conventions when it answers 
    the question.
 2. **Read `references/writing-style.md`** (this skill's root, not the vault)
-   — general guide for writing high quality wiki pages.
+   — in full, every session. It is the *acceptance checklist* for any page
+   you write.
 3. **Read `./wiki/tag.md`** - know the tags taxonomy.
 4. **Read `./wiki/index.md`** — what pages exist and their
    summaries.

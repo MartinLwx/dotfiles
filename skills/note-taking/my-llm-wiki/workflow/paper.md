@@ -15,6 +15,10 @@ The frontmatter should respect to the rules of `SCHEMA.md`.
 Here we only list the recommended sections
 
 ```
+> [!note]
+> Put the most informative information as bullet list (usually the conclusions from the paper) 
+> in this callout.
+
 ## 五问分析 [coverage: ... -- N sources]
 ### 1. 试图解决什么问题？ [coverage: ... -- N sources]
 One-paragraph summary in your own words, not copied from the abstract.
