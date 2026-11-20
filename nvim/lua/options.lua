@@ -28,6 +28,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- UI config
 vim.opt.number = true -- show absolute number
 vim.opt.relativenumber = true -- Show relative line number
+vim.opt.signcolumn = "yes:1" -- Always reserve one cell, so signs appearing/disappearing never shift the text
 vim.opt.cursorline = true -- highlight cursor line underneath the cursor horizontally
 vim.opt.splitbelow = true -- open new vertical split bottom
 vim.opt.splitright = true -- open new horizontal splits right

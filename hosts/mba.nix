@@ -44,7 +44,7 @@
       "betterdisplay"
       "google-chrome"
       "obsidian"
-      "raycast"
+      "tinycast"
       "calibre"
       "hammerspoon"
       "orbstack"
