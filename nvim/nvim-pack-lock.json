@@ -1,9 +1,12 @@
 {
   "plugins": {
     "blink.cmp": {
-      "rev": "e0d51adba95174760e2e1454fe39543d96194118",
-      "src": "https://github.com/saghen/blink.cmp",
-      "version": "'v1'"
+      "rev": "3d3631f641e6e9b60066f269f435d23c524ceeb0",
+      "src": "https://github.com/saghen/blink.cmp"
+    },
+    "blink.lib": {
+      "rev": "fd9a48ebbe6ec30d5dfcc5b42c243941ccdca1aa",
+      "src": "https://github.com/saghen/blink.lib"
     },
     "codediff": {
       "rev": "eee54e78e6f152a6eb03b090e95f7576c96a5ad9",

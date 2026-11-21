@@ -1,8 +1,11 @@
+vim.pack.add({ "https://github.com/saghen/blink.lib" })
 vim.pack.add({
-	{ src = "https://github.com/saghen/blink.cmp", version = "v1", name = "blink.cmp" },
+	{ src = "https://github.com/saghen/blink.cmp", name = "blink.cmp" },
 })
 
-require("blink.cmp").setup({
+local cmp = require("blink.cmp")
+cmp.build():pwait()
+cmp.setup({
 	-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
 	-- 'super-tab' for mappings similar to vscode (tab to accept)
 	-- 'enter' for enter to accept
