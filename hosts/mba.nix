@@ -25,6 +25,7 @@
     # PostgreSQL
     postgresql = {
       enable = true;
+      package = pkgs.postgresql_18;
       dataDir = "/var/lib/postgresql";
       # FIXME: We still need to create database manually.
       initdbArgs = [ "--username=martinlwx" ];
