@@ -106,7 +106,6 @@ My Go-to text editor with the following plugins:
 - Fuzzy finders: [fzf-lua](https://github.com/ibhagwan/fzf-lua)
 - File explorer: [mini.files](https://github.com/echasnovski/mini.files)
 - Status line: [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-- Editor Performance: [faster.nvim](https://github.com/pteroctopus/faster.nvim)
 - Misc
     - [Neovim Tips](https://github.com/saxon1964/neovim-tips)
 
