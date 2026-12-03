@@ -4,7 +4,23 @@ vim.pack.add({
 })
 
 local cmp = require("blink.cmp")
-cmp.build():pwait()
+
+-- The fuzzy matcher lives in lib/libblink_cmp_fuzzy.<ext>.<short-sha>, so a new
+-- blink.cmp commit invalidates the existing binary. vim.pack has no build hook
+-- (see doc/installation.md), hence the build-on-startup below. No-op while the
+-- library matches the checked-out commit.
+if not cmp.library_available() then
+	local ok, err = pcall(function()
+		cmp.build():wait()
+	end)
+	if not ok then
+		vim.notify(
+			("blink.cmp: fuzzy matcher build failed, falling back to the Lua implementation: %s"):format(err),
+			vim.log.levels.WARN
+		)
+	end
+end
+
 cmp.setup({
 	-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
 	-- 'super-tab' for mappings similar to vscode (tab to accept)
