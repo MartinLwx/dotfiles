@@ -55,6 +55,7 @@ vim.lsp.enable({
 	"zls",
 	"gopls",
 	-- These following LSPs are managed by Nix.
+	"idris2_lsp",
 	"rust_analyzer",
 	"beancount",
 	"tsc",

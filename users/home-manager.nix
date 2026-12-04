@@ -11,6 +11,10 @@
   # Packages that should be installed to the user profile.
   home.packages = [
     # Golang
+    pkgs.idris2
+    pkgs.idris2Packages.idris2Lsp
+
+    # Golang
     pkgs.go
 
     # Lua
