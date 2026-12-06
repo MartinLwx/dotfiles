@@ -1,16 +1,3 @@
-> [!tip]
-> Call the `humanizer` skill before saving a page
-
-## Failure tiers
-
-Two failure tiers — pick the fix by tier, not by how small it looks:
-
-- **Language-level** (RULE 001, 004, 005): wording, examples, terminology.
-  Violation → rework those sentences.
-- **Structure-level** (RULE 002, 003, 006): section skeleton, link placement,
-  callout form. Violation → rework that structure; **never patch it with a
-  transition sentence or a closing summary**.
-
 ## RULE 001. Synthesize, Don't Translate
 
 Do NOT 1:1 translate the source into wiki pages. The source is
@@ -23,47 +10,35 @@ critical information from source and rewrite wiki page from scratch.
   just do translating. It never means re-shelling the same sentence in 
   fancier words.
 - ❌ First-person opinion markers — that is blog voice, not note voice.
-  This is a sign that you're doing translating
-- ❌️ Gather all infromation to fool the coverage indicator -> Only ingest 
-  relvent information match the wiki page's topic, or it fits user's need.
-- ✅ Let the reader's needs order the page. Before writing any block ask:
-  **why does this exist, and what does it constrain?** If you cannot answer,
-  the block earns a clause, not a `###`.
-- ❌ Mirroring the source's section order: the spec has N sections / M
-  directories / K fields, so the page gets N `##` and M `###`, each one
-  paraphrasing its counterpart -> That is a table of contents translated into
-  another language, not a wiki page.
+  This is a sign that you're doing translating.
+- ❌️ Gather all infromation to fool the coverage indicator -> The wiki page
+  should ONLY reflects what the users are concerned about. The details
+  can be found in the source page.
 
 ## RULE 002. Be Concise and Informative
 
 A page's job is to build a correct mental model in 30 seconds — what
-it does, how it works, where it wins. Run a deletion pass before
-finishing: for every sentence ask "删掉这句，理解受损吗？" — if not,
-cut it. [coverage: low] is a permission to stay skeletal, not pressure
-to fill; details live in the source.
-
-Explain the core idea in 2–3 sentences first. State what it does, why 
-it exists , and the key constraint or trade-off.
+it does, how it works, where it wins.
 
 - ✅️ Use callout for gotchas: put caveats/tldr following the section title 
   (before the main body).
 - ✅️ Short sentences with simple example: example explains ideas more than 
-  lengthy words.
+  lengthy prose.
+- ✅️ Keep pages scannable — readable in 30 seconds. Split pages over ~200 lines
 - ❌️ Use metaphors -> Many things can be explained in plain language. Metaphors 
   just make more troubles.
-- ✅️ Keep pages scannable — readable in 30 seconds. Split pages over ~200 lines
 
 ## RULE 003. Natural Wikilink Placement
 
-Wikilinks should be integrated naturally into the prose when 
-the linked concepts are relevant. Do not add standalone sentences 
-or parenthetical notes solely to introduce Wikilinks.
+Wikilinks should be integrated naturally into the prose when the linked 
+concepts are relevant. Do not add standalone sentences or parenthetical 
+notes solely to introduce Wikilinks.
 
-- ✅️ Good: The LLM use [[transformer]] blocks with [[multi-head-attention]]
-  to capture relationship between tokens.
-- ❌️ Bad: The model uses Transformer blocks (see [[transformer]]) with 
-  Multi-Head Attention (see [[multi-head-attention]]) to capture 
-  relationships between tokens.
+- ✅️ The LLM use [[transformer]] blocks with [[multi-head-attention]] to 
+  capture relationship between tokens.
+- ❌️ The model uses Transformer blocks (see [[transformer]]) with 
+  Multi-Head Attention (see [[multi-head-attention]]) to capture relationships 
+  between tokens.
 
 ## RULE 004. Code Example Guide
 
@@ -94,35 +69,51 @@ Annotate code with emoji markers:
 
 ## RULE 005. Language Policy
 
-- Always respond to the user and write wiki page content in the
-  user's language.
+- Always respond to the user and write wiki page content in the user's language.
 - Bold only, no italics — Chinese typography does not use italics
   for emphasis; italics read as foreign/translation-ese. Use `**加粗**`
   for emphasis; never `*斜体*` / `_斜体_` for labels, emphasis
   , or terminology.
-- Put a whitespace between Chineses char and Non-Chinese char. It should
-  have the same effect with the `text-autospace: normal` in CSS.
-- Technical terms should be kept in their original form (English or
-  otherwise).
-- Technical terms stay in English, but the sentence around it must
-  read as living Chinese
-- Wiki page content (body text, headings, callouts) should be in
-  the user's language. **Filenames and frontmatter keys are in
-  English (kebab-case)** — the single authoritative rule. The ONLY
-  exception: book entity pages use the Chinese book title as
-  filename.
-- **Verb-Driven Chinese*: use plain and direct phases, not literary.
+- Put a whitespace between Chineses char and Non-Chinese char. It should have the 
+  same effect with the `text-autospace: normal` in CSS.
+- Technical terms should be kept in their original form (English or otherwise).
+  However, the sentence around it must read as living Chinese
+- Wiki page content (body text, headings, callouts) should be in the user's language. 
+  **Filenames and frontmatter keys are in English (kebab-case)** — the single authoritative 
+  rule. The ONLY exception: book entity pages use the Chinese book title as filename.
 
 ## RULE 006. Markdown Rules
 
-- **Math formulas in `$...$`** — `$O(\log n)$`, not `` `O(log n)` ``.
-  Code identifiers use backticks.
-- **Scannable distributions: bullets, not prose** — enumerable
-  data (percentage distributions, rankings, granularity/usage
-  breakdowns) must be bullet lists or tables.
+- **Math formulas in `$...$`** — `$O(\log n)$`, not `` `O(log n)` ``. Code identifiers 
+  use backticks.
+- **Bullet list**: When you find yourself are enumering things ($\ge 3) or explain things
+  step by step, use the bullet list with short sentence.
 - **Callout division of labour** — anything in the body explaining *why* goes
   into a callout, never into a bare paragraph:
     - `> [!tip]` — mechanism and rationale: why it is designed this way
     - `> [!warning]` — traps and counter-intuitive behavior
     - `> [!note]` — supplementary facts; TL;DR only when it meets the top
       callout condition in RULE 002
+
+## RULE 007. Be Neutral, Embrace Diverse Perspectives
+
+Do NOT blindly adopt the author's opinions, assumptions, or conclusions. 
+A source represents one perspective, NOT the ground truth. The wiki should 
+reflect a balanced understanding of the subject, not the author's worldview.
+
+- ❌ Treat the author's claims as established facts -> Distinguish facts
+  , interpretations, assumptions, and opinions.
+- ❌ Present one approach as the only or universally best solution -> Consider 
+  alternative approaches and explain their trade-offs.
+- ❌ Inherit the author's biases or preferences -> Evaluate claims independently
+  , regardless of how confidently they are presented.
+- ❌ Dismiss competing perspectives without examination -> Acknowledge reasonable 
+  disagreements and the contexts in which different perspectives hold.
+- ❌ Overcorrect into false balance -> Not all perspectives are equally supported 
+  by evidence. Give more weight to stronger evidence and well-established consensus.
+- ✅ Separate what is known from what is debated.
+- ✅ Explain WHY different perspectives exist — often they optimize for different 
+  constraints, assumptions, or objectives.
+- ✅ Cross-reference other sources when a claim is controversial, subjective, or 
+  presented as universal.
+- ✅ Preserve useful disagreements instead of forcing an artificial consensus.

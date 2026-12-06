@@ -178,6 +178,12 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 **After:**
 > The event includes talks and panels. There's also time for informal networking between sessions.
 
+**Before:**
+> 没有 grammar DSL、没有 parser generator——代价是 `parser.py` 一万多行，收益是方言怪癖能就地特殊处理
+
+**After:**
+> 因为没有使用 grammar DSL 或者 parser generator，`parser.py` 有一万多行，但好处是可以方便做定制化
+
 **Before (paragraph scale):**
 > A career can look promising and fail. A relationship can feel important and end. A skill can take years and remain useless. These decisions rarely explain themselves.
 
@@ -246,7 +252,9 @@ The fact underneath is usually sound. Keep it and remove the dressing.
 
 ### 12. Overused AI words
 
-**Watch for:** Actually, additionally, align with, bolstered, crucial, deep dive, delve, enduring, enhance, garner, gate/gated/gating (figurative; keep technical uses), highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), meticulous/meticulously, pivotal, quietly, robust (figurative; keep technical uses), showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant
+**Watch for:** 
+- English: Actually, additionally, align with, bolstered, crucial, deep dive, delve, enduring, enhance, garner, gate/gated/gating (figurative; keep technical uses), highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), meticulous/meticulously, pivotal, quietly, robust (figurative; keep technical uses), showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant.
+- Chinese: 撑住, 钉死, 出局, 于是, 过夜
 
 **Problem:** Models use these words far more often than people do, especially in groups. The watch lists in §13 to §18 hold phrases that are tells because of how they are used; this list holds words that are tells wherever they appear. A formal word outside these lists is not a tell by itself.
 

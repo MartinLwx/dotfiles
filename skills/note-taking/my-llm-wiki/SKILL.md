@@ -108,7 +108,9 @@ The CLI has no surgical mid-file edit — body changes are always
     └── logs/             # Archived quarterly logs (log-YYYY-qN.md)
 ```
 
-## Orientation — Every Session (CRITICAL)
+## Workflow — Every Session (CRITICAL)
+
+### Orientation
 
 Always orient yourself before any operation:
 
