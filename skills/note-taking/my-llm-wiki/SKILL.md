@@ -135,13 +135,30 @@ Always orient yourself before any operation:
    entries — never append at the file end. Read the existing entry 
    order before picking the insertion point.
 
-Only after orientation should you ingest, query, or lint. This
-prevents duplicate pages, missing cross-references, schema
-contradictions, and repeated work.
+### Present your ideas and thoughts
 
 Before creating a new page or rewriting/restructuring an existing
-one, present the page outline and **wait for the user's explicit
-approval** before writing any content
+one, present the outline and **wait for the user's explicit
+approval** — no body text, no source capture, no index/log entry
+before the user says go.
+
+Present exactly these three parts, in this order:
+
+1. **The source's own section arrangement.** Its headings in its own
+   words, one clause each on what that section delivers. The user
+   compares your outline against this; without it, a page that merely
+   re-shells the source's order looks identical to a synthesis.
+2. **The proposed structure.** Headings as a nested tree, each with the
+   question that section answers.
+3. **The mapping and the chain.** Which source sections feed which page
+   section, what got merged, split, or dropped, and why. Prove to the user
+   that why your proposal is better and logically coherent.
+
+### Writing and Polishing
+
+Write the body only after approval. Afterwards, use the `humanizer` skill to
+remove AI slops, then re-read the page once against
+`references/writing-style.md`.
 
 ## Workflow Router — Load What You Need
 
