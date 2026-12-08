@@ -80,7 +80,7 @@ My Go-to text editor with the following plugins:
     - Markdown previewer (within file): [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)
     - Paste image : [img-clip.nvim](https://github.com/HakonHarnes/img-clip.nvim)
 - Stylish
-    - Colorscheme: [tokyonight.nvim](https://github.com/folke/tokyonight.nvim)
+    - Colorscheme: [tokens.nvim](https://github.com/ThorstenRhau/token)
     - Better UI for messages/cmdline/popupmenu: [noice.nvim](https://github.com/folke/noice.nvim)
     - TODO highlighting: [todo-comments.nvim](https://github.com/folke/todo-comments.nvim?tab=readme-ov-file)
 - Code editing

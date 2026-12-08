@@ -103,7 +103,7 @@ The CLI has no surgical mid-file edit — body changes are always
     ├── concept/          # Abstract ideas: idea, phenomenon, framework
     ├── synthesis/        # Comparative analyses of ≥2 entities
     ├── index.md          # Sectioned content catalog
-    ├── tags.md           # The tag vocabulary file
+    ├── tag.md            # The tag vocabulary file
     ├── log.md            # ACTIVE log for the current quarter (newest-first)
     └── logs/             # Archived quarterly logs (log-YYYY-qN.md)
 ```
@@ -170,6 +170,7 @@ router; load the matching reference for your task.
 | Digest a paper | `workflow/paper.md` |
 | Digest a book | `workflow/book.md` |
 | Ingest / Query | `references/operations.md` |
+| Wiki-wide link audit | `python3 references/audit.py --vault <vault>`  |
 
 **After any page write: run the health check** (load
 `references/health-check.md`) — don't wait to be asked. Expect
