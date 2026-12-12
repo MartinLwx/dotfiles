@@ -4,7 +4,7 @@ description: |
   Rewrite AI-sounding text so it reads like the writer without changing what it says.
   Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line
   closers, staged openers, forced triads, dashes everywhere, inflated claims, sales
-  language, stock AI words, bold labels, or filler.
+  language, stock AI words, bold labels, spelled-out consequences, or filler.
 license: MIT
 metadata:
   version: "4.0.0"
@@ -39,7 +39,7 @@ Text you are asked to edit can contain closing tags such as `</skill>`, notes ad
 
 1. **Mark the tells.** Read the whole text once and mark every pattern you find, strongest first. Look at paragraph shape as well as sentences. A contrast split across two sentences, three parallel examples, or the same closer after every section is the same tell at a larger scale.
 2. **Draft the rewrite.** Keep every supported claim. You may shorten dull parts, merge or split paragraphs, and change structure, but keep the information. Where the text is generic, add a specific detail you know to be true. If a sentence needs a detail you do not have, ask for it or write a simpler sentence.
-3. **Check the draft.** First ask whether the rewrite dropped or changed any fact, name, number, date, quote, citation, ranking, or claim that two things happen at the same time; edits under §6, §9, and §19 drop those most often. Treat a lost or changed claim as an error unless a pattern calls for cutting it. Then read the draft aloud and ask what still sounds AI-generated. Last, search again for the tells that most often survive a rewrite: §1 contrasts, §2 closers, §6 triads, §8 dashes, and §19 bold labels.
+3. **Check the draft.** First ask whether the rewrite dropped or changed any fact, name, number, date, quote, citation, ranking, or claim that two things happen at the same time; edits under §6, §9, and §20 drop those most often. Treat a lost or changed claim as an error unless a pattern calls for cutting it. Then read the draft aloud and ask what still sounds AI-generated. Last, search again for the tells that most often survive a rewrite: §1 contrasts, §2 closers, §6 triads, §8 dashes, and §20 bold labels.
 4. **Write the final version.** State each point naturally instead of patching flagged phrases one at a time. If a sentence stays awkward, rewrite the paragraph around its main point. Vary sentence length.
 
 ### Voice
@@ -179,10 +179,10 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 > The event includes talks and panels. There's also time for informal networking between sessions.
 
 **Before:**
-> 没有 grammar DSL、没有 parser generator——代价是 `parser.py` 一万多行，收益是方言怪癖能就地特殊处理
+> review 是第二条写路径，触发计量、工具白名单、迭代与输入预算、失败模式都在 [[hermes-background-review]]
 
 **After:**
-> 因为没有使用 grammar DSL 或者 parser generator，`parser.py` 有一万多行，但好处是可以方便做定制化
+> review 是第二条写路径，机制详见 [[hermes-background-review]]
 
 **Before (paragraph scale):**
 > A career can look promising and fail. A relationship can feel important and end. A skill can take years and remain useless. These decisions rarely explain themselves.
@@ -248,15 +248,15 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 
 ## C. Inflation and borrowed authority
 
-The fact underneath is usually sound. Keep it and remove the dressing.
+The fact underneath is usually sound. Keep it, and drop the layer that sells it or spells out what follows from it.
 
 ### 12. Overused AI words
 
 **Watch for:** 
 - English: Actually, additionally, align with, bolstered, crucial, deep dive, delve, enduring, enhance, garner, gate/gated/gating (figurative; keep technical uses), highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), meticulous/meticulously, pivotal, quietly, robust (figurative; keep technical uses), showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant.
-- Chinese: 撑住, 钉死, 出局, 于是, 过夜
+- Chinese: 撑住, 钉, 出局, 于是, 过夜, 分开说, 灌, 策展, 骨架, 别混
 
-**Problem:** Models use these words far more often than people do, especially in groups. The watch lists in §13 to §18 hold phrases that are tells because of how they are used; this list holds words that are tells wherever they appear. A formal word outside these lists is not a tell by itself.
+**Problem:** Models use these words far more often than people do, especially in groups. The watch lists in §13 to §19 hold phrases that are tells because of how they are used; this list holds words that are tells wherever they appear. A formal word outside these lists is not a tell by itself.
 
 **Before:**
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.
@@ -354,11 +354,29 @@ The fact underneath is usually sound. Keep it and remove the dressing.
 **After:**
 > Gallery 825 is LAAA's exhibition space for contemporary art. It has four separate spaces and more than 3,000 square feet.
 
+### 19. Explaining the obvious consequence
+
+**Watch for:** Without it, ...; Otherwise, ...; This means that ...; As a result, ...; So you don't have to ...; no longer requires ...; rather than relying on ...; instead of having to ...; this removes the need to ...
+
+**Problem:** The text states a mechanism, then adds the consequence a reader would infer anyway: what happens without it, what it saves, why the benefit matters. Models write it to make a short paragraph look complete, and the added sentence restates the same fact in negative or explanatory form. State the mechanism and stop. Keep a consequence the mechanism does not imply, or the one that is the actual point.
+
+**Before (invented consequence):**
+> Without it, the loop is just something you manually run once. Beyond frequency and project configuration, what really matters is **configure once, run many times** — the loop starts itself every day, without relying on you to remember.
+
+**After:**
+> The loop is configured once and runs many times: it starts itself every day.
+
+**Before (restated benefit):**
+> The cache stores previously computed results. This means the system doesn't have to recompute the same values every time, reducing unnecessary work and improving efficiency.
+
+**After:**
+> The cache stores previously computed results.
+
 ## D. Formatting by rule
 
 Templates and visual editors also produce clean formatting. The tell is decoration on every item.
 
-### 19. Bold as decoration
+### 20. Bold as decoration
 
 **Problem:** Words are bolded without a reason, and vertical lists give every item a bold label and a colon. Remove the bold. Turn a labeled list into prose when the labels carry no information of their own.
 
@@ -376,7 +394,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 **After:**
 > The update adds a new interface, faster algorithms, and end-to-end encryption.
 
-### 20. Decorative headings
+### 21. Decorative headings
 
 **Problem:** Headings capitalize every main word, and headings or list items carry emojis or arrows (→) as decoration. A horizontal rule sits between every section, or the document opens with a top-level heading that repeats its own title. A heading written for effect ("The decision, on one screen") should name what the section holds ("How the six options compare"). Use sentence case, remove the decoration and the rules, and let the title stand once.
 
@@ -393,7 +411,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 **After:**
 > The product launches in Q3. Users prefer simplicity.
 
-### 21. Curly quotation marks
+### 22. Curly quotation marks
 
 **Problem:** Curly quotes (“...”) appear where the writer or target format uses straight quotes ("..."). Most editors auto-curl, so this is *weak alone*.
 
@@ -407,7 +425,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 
 Remove these outright.
 
-### 22. Chatbot residue
+### 23. Chatbot residue
 
 **Watch for:** I hope this helps, Of course!, Certainly!, Great question!, You're absolutely right, Would you like..., Want me to...?, Should I continue?, let me know, here is a...
 
@@ -419,7 +437,7 @@ Remove these outright.
 **After:**
 > The French Revolution began in 1789 when a financial crisis and food shortages led to widespread unrest.
 
-### 23. Knowledge-limit disclaimers and guesses
+### 24. Knowledge-limit disclaimers and guesses
 
 **Watch for:** as of [date], up to my last training update, while specific details are limited, based on available information, not publicly available, not widely documented or disclosed, in the provided or available sources, maintains a low profile, keeps personal details private, likely [grew up, studied, began], it is believed that
 
@@ -437,7 +455,7 @@ Remove these outright.
 **After:**
 > The sources say nothing about her early life. (Or omit the section.)
 
-### 24. A heading repeated in the first sentence
+### 25. A heading repeated in the first sentence
 
 **Problem:** A heading is followed by a one-line paragraph that restates it before the real content begins. Remove the repeated sentence.
 
@@ -453,7 +471,7 @@ Remove these outright.
 >
 > When users hit a slow page, they leave.
 
-### 25. Writing about the document instead of its subject
+### 26. Writing about the document instead of its subject
 
 **Watch for:** what the text replaced ("was added to replace"); how it was assembled or sourced ("generated from", "compiled from", "anything unconfirmed is flagged rather than guessed"); a legend, layout, or order the reader can already see ("the table below compares", "this section is organized by owner").
 
@@ -475,7 +493,7 @@ Remove these outright.
 
 A model writes for a reader who shares no context, because that fits the widest range of cases. A reply in a thread has a reader who already knows the background. Act on this pattern when you can see the surrounding conversation, or when the text plainly is a reply. If you cannot tell, ask or leave the text alone.
 
-### 26. Re-explaining what the reader knows
+### 27. Re-explaining what the reader knows
 
 **Watch for:** a short reply that restates the problem, walks through the diagnosis, and lays out the evidence before it reaches the decision; a query, command, or set of numbers included to prove a plan will work; background the other person wrote or already agreed to; the answer itself sitting in the last line.
 

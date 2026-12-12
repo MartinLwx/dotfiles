@@ -149,7 +149,8 @@ Present exactly these three parts, in this order:
    compares your outline against this; without it, a page that merely
    re-shells the source's order looks identical to a synthesis.
 2. **The proposed structure.** Headings as a nested tree, each with the
-   question that section answers.
+   question that section answers. For each heading, use a bullet list
+   to tell the user what you're gonna to write.
 3. **The mapping and the chain.** Which source sections feed which page
    section, what got merged, split, or dropped, and why. Prove to the user
    that why your proposal is better and logically coherent.
