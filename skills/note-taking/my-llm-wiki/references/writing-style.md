@@ -70,10 +70,6 @@ Annotate code with emoji markers:
 ## RULE 005. Language Policy
 
 - Always respond to the user and write wiki page content in the user's language.
-- Bold only, no italics — Chinese typography does not use italics
-  for emphasis; italics read as foreign/translation-ese. Use `**加粗**`
-  for emphasis; never `*斜体*` / `_斜体_` for labels, emphasis
-  , or terminology.
 - Put a whitespace between Chineses char and Non-Chinese char. It should have the 
   same effect with the `text-autospace: normal` in CSS.
 - Technical terms should be kept in their original form (English or otherwise).
@@ -86,14 +82,16 @@ Annotate code with emoji markers:
 
 - **Math formulas in `$...$`** — `$O(\log n)$`, not `` `O(log n)` ``. Code identifiers 
   use backticks.
-- **Bullet list**: When you find yourself are enumering things ($\ge 3) or explain things
-  step by step, use the bullet list with short sentence.
-- **Callout division of labour** — anything in the body explaining *why* goes
-  into a callout, never into a bare paragraph:
-    - `> [!tip]` — mechanism and rationale: why it is designed this way
+- **Use bold for emphasis** — Always use bold for emphasis.
+- **Bullet list**: When you find yourself are enumering things ($\ge 3) or 
+  explain things step by step, use the bullet list with short sentence.
+  For each bulliet list, use a bold subject and a colon(`**<subject>**：…`).
+  The `<subject>` summarize the sentence after the colon
+- **Callout division of labour** — Put short important information into a callout
+  when you see fit:
+    - `> [!tip]` — tips for how-to
     - `> [!warning]` — traps and counter-intuitive behavior
-    - `> [!note]` — supplementary facts; TL;DR only when it meets the top
-      callout condition in RULE 002
+    - `> [!note]` — the main conclusions
 
 ## RULE 007. Be Neutral, Embrace Diverse Perspectives
 

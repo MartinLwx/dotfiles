@@ -147,7 +147,7 @@ Any violation makes the page *INVALID*.
 ### Mandatory Citation Rule
 
 - Any section containing *factual statements, definitions, or claims* MUST
-  include *at least one footnote*.
+  include **at least one footnote**.
 - **Citation scope** — `[^N]` only on source-derived or reasonably inferred
   content. Do NOT attach `[^N]` to background knowledge the source never
   mentions. Background knowledge is welcome — just don't pretend the source

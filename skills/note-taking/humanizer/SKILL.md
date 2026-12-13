@@ -380,6 +380,8 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 
 **Problem:** Words are bolded without a reason, and vertical lists give every item a bold label and a colon. Remove the bold. Turn a labeled list into prose when the labels carry no information of their own.
 
+**Exception:** a writer who bolds the subject of each list item as a scanning aid (common in Chinese technical notes) is marking structure rather than selling the item. Keep those subjects; cut labels that say nothing, such as **Note:** or **Important:**.
+
 **Before:**
 > It blends **OKRs (Objectives and Key Results)**, **KPIs (Key Performance Indicators)**, and visual strategy tools such as the **Business Model Canvas (BMC)** and **Balanced Scorecard (BSC)**.
 
