@@ -179,8 +179,10 @@ failures on first pass; fix → re-check until all pages pass.
 
 ## Non-Negotiable Rules
 
-- **Never modify files in `sources/`** — immutable raw material;
-  corrections go in wiki pages.
+- **Never modify files in `sources/`** — immutable raw material. When a
+  source contains outdated or inaccurate facts, write the **verified facts**
+  into the wiki page directly — do NOT add meta-commentary critiquing the
+  source inside the wiki body (flag source flaws in the chat reply instead).
 - **Always update index.md and log.md** — the navigational
   backbone. Log entries are newest-first (top of body, after
   frontmatter)

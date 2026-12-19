@@ -23,6 +23,12 @@ pass — fix, re-run.
   page should split.
 - **Mandatory sections per page type** — entity / concept / synthesis
   shapes are prose in SCHEMA.
+- **Subject-only voice (no source meta-talk)** — scan every callout and
+  paragraph for commentary about the source itself ("读旧文献时…", "某论文
+  沿用旧数据…") or unsolicited "顺带补充" detours; delete them or move
+  source critiques to the chat reply. Verify `[!warning]` callouts sit
+  immediately under headings and describe traps in the *subject*, not the
+  *source*.
 
 ## Orphan sweep
 

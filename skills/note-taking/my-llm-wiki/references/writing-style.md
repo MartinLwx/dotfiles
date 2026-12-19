@@ -4,6 +4,13 @@ Do NOT 1:1 translate the source into wiki pages. The source is
 raw material — the wiki page is a curated synthesis. Try to gather 
 critical information from source and rewrite wiki page from scratch.
 
+- ❌️ Meta-commentary about the source  -> Write about the **subject**, 
+  never about a source's flaws or how to read it. Flag source errors/staleness 
+  in the chat reply, not inside an evergreen wiki page.
+- ❌️ Unsolicited detours or padding to inflate coverage -> The wiki page
+  should ONLY cover what serves the user's questions and core mental model
+  (don't slip in "顺带补充" historical eras or unrelated sibling concepts).
+  Extra details stay in `sources/`.
 - ❌️ Copy the code example directly -> always try to create a simpler 
   example demonstrate the same idea.
 - ❌️ Translate into user's main language -> There is no value if you're 
@@ -20,8 +27,9 @@ critical information from source and rewrite wiki page from scratch.
 A page's job is to build a correct mental model in 30 seconds — what
 it does, how it works, where it wins.
 
-- ✅️ Use callout for gotchas: put caveats/tldr following the section title 
-  (before the main body).
+- ✅️ Use callout for **subject** gotchas only: put domain traps/tldr right
+  under the section title (before the main body — never after it, and never
+  as a reading caveat about an outdated source).
 - ✅️ Short sentences with simple example: example explains ideas more than 
   lengthy prose.
 - ✅️ Keep pages scannable — readable in 30 seconds. Split pages over ~200 lines
@@ -109,6 +117,10 @@ reflect a balanced understanding of the subject, not the author's worldview.
   disagreements and the contexts in which different perspectives hold.
 - ❌ Overcorrect into false balance -> Not all perspectives are equally supported 
   by evidence. Give more weight to stronger evidence and well-established consensus.
+- ❌ Preserve objectively outdated or superseded data as a "perspective" ->
+  Distinguish *live debates* (preserve both sides in the page) from *stale
+  source facts* (silently write the verified current facts; mention the
+  source's outdated claim in chat, not in the wiki body).
 - ✅ Separate what is known from what is debated.
 - ✅ Explain WHY different perspectives exist — often they optimize for different 
   constraints, assumptions, or objectives.
