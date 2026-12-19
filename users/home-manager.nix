@@ -95,7 +95,7 @@
     # AI
     pkgs.defuddle
     pkgs.pi-coding-agent
-    pkgs.openspec
+    pkgs.antigravity-cli
 
     # Misc
     pkgs.direnv
