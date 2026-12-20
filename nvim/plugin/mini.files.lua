@@ -4,4 +4,4 @@ vim.pack.add({
 require("mini.files").setup({})
 
 -- Default leader key: \
-vim.keymap.set("n", "<leader>e", "<cmd>lua MiniFiles.open()<CR>", opts)
+vim.keymap.set("n", "<leader>e", "<cmd>lua MiniFiles.open()<CR>", { silent = true, desc = "Open mini.files" })
