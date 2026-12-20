@@ -3,17 +3,15 @@
 
 patch:
   switches:
+    - name: ascii_mode
+      reset: 0 # 默认中文
+      states: [ 中, 西 ]
     - name: simplification
       reset: 1 # 默认简中
       states: [ 漢字, 汉字 ]
     - name: full_shape
       reset: 0 # 默认半角
       states: [ 半角, 全角 ]
-  ascii_composer:
-    switch_key:
-      Caps_Lock: clear     # 中文模式下经常用 Vim 快捷键被迫输入一堆英文
-                           # 设置切换中英文清空
-      Shift_L: commit_code # 左 Shift 直接上屏
   punctuator:
     import_preset: default
     half_shape:

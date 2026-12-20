@@ -22,7 +22,8 @@ patch:
     hotkeys: # 屏蔽 F4（和 Office 的 Redo 快捷键冲突了）
   ascii_composer/good_old_caps_lock: false # 中文 -> 英文时默认小写
   ascii_composer/switch_key:
+    Caps_Lock: noop
     Shift_L: noop
     Shift_R: noop
     Control_L: noop
-    Control_R: noop
+    Control_R: clear # 物理 Caps Lock 已在 macOS 映射为 Control_R，切换中英文并清空未上屏编码

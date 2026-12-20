@@ -120,5 +120,23 @@
       # NSStatusItemSpacing = 8;
     };
     screencapture.location = "~/Documents/images";
+    CustomUserPreferences = {
+      NSGlobalDomain = {
+        # Do not use the Caps Lock key to switch to and from ABC
+        TISRomanSwitchState = 0;
+      };
+    };
+  };
+
+  # Remap Caps Lock to Right Control so Rime handles Chinese/English switching
+  # without triggering macOS Caps Lock state or the blue indicator bubble.
+  system.keyboard = {
+    enableKeyMapping = true;
+    userKeyMapping = [
+      {
+        HIDKeyboardModifierMappingSrc = 30064771129; # 0x700000039 (Caps Lock)
+        HIDKeyboardModifierMappingDst = 30064771300; # 0x7000000E4 (Right Control)
+      }
+    ];
   };
 }
