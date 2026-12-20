@@ -32,14 +32,6 @@
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "graph_view_toml_parser": {
-      "rev": "e52ddcbae563c924a19faf998f862ae61d13a777",
-      "src": "https://github.com/Owen-Dechow/graph_view_toml_parser"
-    },
-    "graph_view_yaml_parser": {
-      "rev": "ecc5ba0a0b8c3a6eb3e7fa5a2caeeee2263729c3",
-      "src": "https://github.com/Owen-Dechow/graph_view_yaml_parser"
-    },
     "ibl": {
       "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
       "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
@@ -76,22 +68,6 @@
     "neogit": {
       "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
       "src": "https://github.com/NeogitOrg/neogit"
-    },
-    "neovim_tips": {
-      "rev": "1339a0da1ff59fab8cfc07661ef92aa8c7d07f79",
-      "src": "https://github.com/saxon1964/neovim-tips"
-    },
-    "noice": {
-      "rev": "7bfd942445fb63089b59f97ca487d605e715f155",
-      "src": "https://github.com/folke/noice.nvim"
-    },
-    "nui.nvim": {
-      "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
-      "src": "https://github.com/MunifTanjim/nui.nvim"
-    },
-    "nvim-notify": {
-      "rev": "8701bece920b38ea289b457f902e2ad184131a5d",
-      "src": "https://github.com/rcarriga/nvim-notify"
     },
     "nvim-paredit": {
       "rev": "b6ba636874a3115d944e35746444724240568aca",
@@ -154,17 +130,9 @@
       "src": "https://github.com/chomosuke/typst-preview.nvim",
       "version": "1.0.0 - 2.0.0"
     },
-    "videre.nvim": {
-      "rev": "5be83fc44228c012b600779a4e2aea03bdcf2580",
-      "src": "https://github.com/Owen-Dechow/videre.nvim"
-    },
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
       "src": "https://github.com/christoomey/vim-tmux-navigator"
-    },
-    "xml2lua.nvim": {
-      "rev": "c5fa33ad038958e9592df06e8ca6a88f4e7543aa",
-      "src": "https://github.com/a-usr/xml2lua.nvim"
     }
   }
 }
