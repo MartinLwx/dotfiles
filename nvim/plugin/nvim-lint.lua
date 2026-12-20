@@ -9,9 +9,9 @@ lint.linters_by_ft = {
 }
 
 -- When to trigger lint? I bind it to some events as follows:
---   BufEnter: enter a buffer.
+--   BufReadPost: after reading a buffer.
 --   BufWritePost: save a buffer.
-vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost" }, {
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
 	callback = function()
 		lint.try_lint()
 	end,

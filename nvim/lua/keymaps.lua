@@ -18,15 +18,16 @@ vim.keymap.set("n", "<C-Right>", ":vertical resize +2<CR>", opts)
 -- For conjure
 vim.g.maplocalleader = ","
 
--- Toggle Inlay hints
-vim.lsp.inlay_hint.enable(true) -- Enable the Inlay Hints Feature by default.
+-- Toggle Inlay hints (enabled automatically on first LspAttach in lua/lsp.lua)
 vim.keymap.set("n", "<leader>ih", function()
 	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 	vim.notify(vim.lsp.inlay_hint.is_enabled() and "Inlay Hints Enabled" or "Inlay Hints Disabled")
 end)
 
-vim.cmd("packadd nvim.undotree")
-vim.keymap.set("n", "<leader>u", require("undotree").open)
+vim.keymap.set("n", "<leader>u", function()
+	vim.cmd.packadd("nvim.undotree")
+	require("undotree").open()
+end, { desc = "Open undotree" })
 
 -- For flash.nvim
 -- 1. Press `s` and type jump label

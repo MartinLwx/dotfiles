@@ -1,10 +1,9 @@
 vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
-		if vim.fn.argc() == 0 then
-			local git_dir = vim.fn.system("git rev-parse --is-inside-work-tree 2>/dev/null")
-			if vim.v.shell_error == 0 and vim.trim(git_dir) == "true" then
+		if vim.fn.argc() == 0 and vim.fs.root(vim.uv.cwd(), ".git") then
+			vim.schedule(function()
 				vim.cmd("CodeDiff")
-			end
+			end)
 		end
 	end,
 })

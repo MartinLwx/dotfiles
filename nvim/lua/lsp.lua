@@ -5,6 +5,14 @@ vim.keymap.del("n", "grr")
 vim.keymap.del("n", "gri")
 vim.keymap.del("n", "gO")
 
+-- Enable Inlay Hints once on first LspAttach (avoids eager vim.lsp load at startup)
+vim.api.nvim_create_autocmd("LspAttach", {
+	once = true,
+	callback = function()
+		vim.lsp.inlay_hint.enable(true)
+	end,
+})
+
 -- Create new keymapping for lsps
 -- LspAttach: After an LSP Client performs "initialize" and attaches to a buffer.
 vim.api.nvim_create_autocmd("LspAttach", {
