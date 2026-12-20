@@ -97,10 +97,6 @@
       "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
-    "plenary.nvim": {
-      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
-      "src": "https://github.com/nvim-lua/plenary.nvim"
-    },
     "rainbow-delimiters": {
       "rev": "65734f76783705255d9ede8a6e4692e1572801a5",
       "src": "https://github.com/HiPhish/rainbow-delimiters.nvim"
@@ -109,21 +105,9 @@
       "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
-    "tiny-inline-diagnostic.nvim": {
-      "rev": "02804864ff560cf99be11ba4e5a0a7ef62f8593b",
-      "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
-    },
-    "todo-comments.nvim": {
-      "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
-      "src": "https://github.com/folke/todo-comments.nvim"
-    },
     "token": {
       "rev": "46c6c2caa33e39badf6489ffc213168c70cd1087",
       "src": "https://github.com/ThorstenRhau/token"
-    },
-    "trouble.nvim": {
-      "rev": "2013559c707ee997a205b29fb21cdde058bb9ad7",
-      "src": "https://github.com/folke/trouble.nvim"
     },
     "typst-preview.nvim": {
       "rev": "1c2e19486397be1c580b560fc50ee36abe329c46",

@@ -5,6 +5,12 @@ vim.keymap.del("n", "grr")
 vim.keymap.del("n", "gri")
 vim.keymap.del("n", "gO")
 
+-- Native multiline diagnostics on the current line
+vim.diagnostic.config({
+	virtual_text = false,
+	virtual_lines = { current_line = true },
+})
+
 -- Enable Inlay Hints once on first LspAttach (avoids eager vim.lsp load at startup)
 vim.api.nvim_create_autocmd("LspAttach", {
 	once = true,
