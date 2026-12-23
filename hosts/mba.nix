@@ -139,4 +139,31 @@
       }
     ];
   };
+
+  # Disable "Select the previous input source" (Ctrl + Space, hotkey 60) via
+  # -dict-add so other entries in AppleSymbolicHotKeys are preserved, avoiding
+  # accidental input source switching when fast-typing CapsLock (Control_R) + Space.
+  # parameters: [32 (ASCII Space), 49 (keyCode Space), 262144 (0x40000 = Control)]
+  system.activationScripts.postActivation.text = ''
+    launchctl asuser "$(id -u -- martinlwx)" sudo --user=martinlwx -- \
+      defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 '
+        <dict>
+          <key>enabled</key>
+          <false/>
+          <key>value</key>
+          <dict>
+            <key>parameters</key>
+            <array>
+              <integer>32</integer>
+              <integer>49</integer>
+              <integer>262144</integer>
+            </array>
+            <key>type</key>
+            <string>standard</string>
+          </dict>
+        </dict>
+      '
+    launchctl asuser "$(id -u -- martinlwx)" sudo --user=martinlwx -- \
+      /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
 }
